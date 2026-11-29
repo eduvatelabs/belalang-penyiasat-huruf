@@ -164,6 +164,12 @@ img.flipx{transform:scaleX(-1)}
 /* babak 3 crowd */
 .crowd img{position:absolute;width:86px;z-index:3}
 #kLetter .lc{font-size:.58em;color:#A8432F;display:inline-flex;align-items:flex-end}
+#kLetter>span{display:inline-flex;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .3s,filter .3s;transform-origin:50% 90%}
+#kLetter.focus>span{opacity:.3}
+#kLetter.focus>span.hi{opacity:1;transform:scale(1.18) translateY(-8px);filter:drop-shadow(0 0 18px rgba(242,193,78,.95));animation:kbob .7s ease-in-out infinite alternate}
+@keyframes kbob{to{transform:scale(1.22) translateY(-16px)}}
+#kLetter>span.pair{animation:kpair .9s ease}
+@keyframes kpair{30%{transform:scale(1.12) rotate(-4deg)}60%{transform:scale(1.12) rotate(4deg)}}
 .ch.peekin{transition:left .9s ease,opacity .6s}
 /* sijil */
 #cert{position:absolute;left:162px;top:34px;width:700px;height:495px;z-index:5;border-radius:6px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
@@ -543,8 +549,13 @@ function kStrip(g){kGrp=g;const st=$('kStrip');st.innerHTML='';const gr=document
 function kRender(i){const d=L[i];$('kCap').textContent='';$('kLetter').innerHTML='<span>'+d.l+'</span><span class="lc">'+(SVGL.has(d.lc)?glyph(d.lc,'180px','#A8432F',8.4):d.lc)+'</span>';$('kLetter').classList.remove('pop');void $('kLetter').offsetWidth;$('kLetter').classList.add('pop');
   $('kObjI').src=IMG(d.img);$('kObjI').alt=d.w;$('kWord').innerHTML='<b>'+d.l+'</b>'+wordHTML(d.w.slice(1));
   const g=GRPS.findIndex(G=>i>=G[0]&&i<G[1]);if(g!==kGrp)kStrip(g);else [...$('kStrip').querySelectorAll('button[data-i]')].forEach(b=>{const j=+b.dataset.i;b.classList.toggle('on',j===i);b.classList.toggle('done',j<i);});}
-async function kPlay(my,i){const d=L[i];const ki=$('kBel');preload('ep2_kenal_'+(L[i+1]||d).l+'_3');const cap=$('kCap');
-  hideAll();cap.textContent=d.l+' besar, '+d.lc+' kecil.';sfx('sfx_bintang',.35);await sleep(1900);if(!alive(my))return false;
+async function kPlay(my,i){const d=L[i];const ki=$('kBel');preload('ep2_kenal_besar','ep2_kenal_kecil','ep2_kenal_'+(L[i+1]||d).l+'_3');const cap=$('kCap');
+  const kl=$('kLetter'),bg=kl.children[0],sm=kl.children[1];
+  kl.classList.add('focus');bg.classList.add('hi');
+  await say('Narator','ep2_kenal_besar','Ini huruf besar.',{cap,gap:250});bg.classList.remove('hi');if(!alive(my)){kl.classList.remove('focus');return false;}
+  sm.classList.add('hi');
+  await say('Narator','ep2_kenal_kecil','Ini huruf kecil.',{cap,gap:250});sm.classList.remove('hi');kl.classList.remove('focus');if(!alive(my))return false;
+  bg.classList.add('pair');sm.classList.add('pair');setTimeout(()=>{bg.classList.remove('pair');sm.classList.remove('pair');},900);
   const w=$('kWord');w.classList.remove('say');void w.offsetWidth;w.classList.add('say');
   await say('Belalang','ep2_kenal_'+d.l+'_3',d.w[0].toUpperCase()+d.w.slice(1)+'!',{silent:true,ch:ki,gap:500});if(!alive(my))return false;return true;}
 async function chKenal(my,opt){kGrp=-1;
