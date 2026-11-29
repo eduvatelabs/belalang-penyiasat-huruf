@@ -1,18 +1,21 @@
-# Belalang Si Penyiasat Huruf · Episod 1
+# Belalang Si Penyiasat Huruf
 
-App buku cerita interaktif untuk murid prasekolah dan Tahun 1: mengenal dan menulis huruf kecil a–z bersama Belalang, berlatarkan cerita rakyat Pak Belalang.
+App buku cerita interaktif untuk murid prasekolah dan Tahun 1: mengenal dan menulis huruf bersama Belalang, berlatarkan cerita rakyat Pak Belalang.
 
 **Main sekarang:** https://eduvatelabs.github.io/belalang-penyiasat-huruf/
 
-## Kandungan
-1. Lagu tema
-2. Babak 1 & 2: Binatang kampung hilang, Kitab Huruf ditemui
-3. Kenal huruf a–z (nama, bunyi, perkataan)
-4. Surih huruf a–z dengan bintang, setiap huruf menemui satu barang yang hilang
-5. Babak 3: Titah dari istana (bersambung ke Episod 2)
-6. Sijil Penyiasat Huruf Kecil
+Halaman utama ialah rak buku. Pilih episod di situ.
 
-Berfungsi di komputer, tablet dan telefon (paling selesa dalam mod landskap). Sentuh buku untuk mula; bunyi dimainkan selepas sentuhan pertama.
+## Episod
+| Episod | Tajuk | Fokus | Pautan |
+|---|---|---|---|
+| 1 | Binatang Kampung Hilang | Huruf kecil a–z | [/episod1/](https://eduvatelabs.github.io/belalang-penyiasat-huruf/episod1/) |
+| 2 | Harta Raja Hilang | Huruf besar A–Z | [/episod2/](https://eduvatelabs.github.io/belalang-penyiasat-huruf/episod2/) |
+| 3 | Teka-teki Raja Seberang | Menulis perkataan | Akan datang |
+
+Setiap episod ada lagu tema, cerita tiga babak, kenal huruf, surih huruf dengan bintang, dan sijil.
+
+Berfungsi di komputer, tablet dan telefon, termasuk dalam pelayar Facebook. Buku dipaparkan melintang secara automatik. Sentuh buku untuk mula; bunyi dimainkan selepas sentuhan pertama.
 
 ---
 © Eduvate Labs · Learn • Create • Empower
